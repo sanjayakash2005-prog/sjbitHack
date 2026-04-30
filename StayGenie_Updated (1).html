@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#060610;
+--bg2:#0d0d1f;
+--bg3:#12122a;
+--card:#0f0f22;
+--card2:#151530;
+--border:#ffffff0f;
+--border2:#ffffff1a;
+--accent:#6c63ff;
+--accent2:#a78bfa;
+--accent3:#38bdf8;
+--gold:#f59e0b;
+--green:#10b981;
+--red:#ef4444;
+--text:#f0f0ff;
+--text2:#a0a0c0;
+--text3:#606080;
+--glow:rgba(108,99,255,0.15);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,6,16,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#6c63ff,#38bdf8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px rgba(108,99,255,0.5)}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;background:linear-gradient(90deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-tag{font-size:10px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:-4px}
+.nav-tabs{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:4px}
+.nav-tab{padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--text2);transition:all 0.2s;border:none;background:transparent;font-family:'DM Sans',sans-serif}
+.nav-tab.active{background:var(--accent);color:white;box-shadow:0 0 16px rgba(108,99,255,0.4)}
+.nav-tab:hover:not(.active){background:var(--border);color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.badge-live{display:flex;align-items:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-size:11px;padding:4px 10px;border-radius:20px}
+.badge-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#10b981;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+/* SECTIONS */
+.section{display:none;min-height:100vh;padding:96px 32px 48px;max-width:1200px;margin:0 auto;animation:fadeUp 0.4s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{text-align:center;padding:80px 0 60px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.3);border-radius:20px;padding:6px 16px;font-size:12px;color:var(--accent2);margin-bottom:24px;letter-spacing:1px}
+.hero h1{font-family:'Syne',sans-serif;font-size:64px;font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,#6c63ff,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:18px;color:var(--text2);max-width:560px;margin:0 auto 40px;line-height:1.7}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:linear-gradient(135deg,#6c63ff,#4f46e5);border:none;border-radius:12px;color:white;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 0 30px rgba(108,99,255,0.3);transition:all 0.2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(108,99,255,0.5)}
+.btn-secondary{padding:14px 32px;background:transparent;border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-secondary:hover{background:var(--card);border-color:var(--accent)}
+
+/* ORBIT */
+.orbit-container{position:relative;width:200px;height:200px;margin:40px auto;display:flex;align-items:center;justify-content:center}
+.orbit-core{width:72px;height:72px;background:linear-gradient(135deg,#6c63ff,#38bdf8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 60px rgba(108,99,255,0.5),0 0 100px rgba(56,189,248,0.2);z-index:2;position:relative;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.orbit-ring{position:absolute;border:1px solid;border-radius:50%;animation:spin linear infinite}
+.orbit-ring:nth-child(1){width:130px;height:130px;border-color:rgba(108,99,255,0.3);animation-duration:6s}
+.orbit-ring:nth-child(2){width:175px;height:175px;border-color:rgba(56,189,248,0.2);animation-duration:10s;animation-direction:reverse}
+.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;top:-5px;left:50%;margin-left:-5px}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:all 0.3s}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px var(--glow)}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:13px;color:var(--text3);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+
+/* SECTION TITLE */
+.section-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:700;margin-bottom:8px}
+.section-sub{color:var(--text2);margin-bottom:32px;font-size:15px}
+
+/* AI PERSONALITY CARD */
+.ai-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:20px}
+.ai-input-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.ai-label{font-size:12px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.ai-select,.ai-input{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s}
+.ai-select:focus,.ai-input:focus{border-color:var(--accent)}
+.ai-select option{background:var(--bg2)}
+.btn-ai{width:100%;padding:16px;background:linear-gradient(135deg,#6c63ff,#4f46e5);border:none;border-radius:12px;color:white;font-size:16px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:1px;margin-top:8px;position:relative;overflow:hidden;transition:all 0.3s}
+.btn-ai::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);opacity:0;transition:opacity 0.2s}
+.btn-ai:hover::before{opacity:1}
+.btn-ai:hover{box-shadow:0 0 40px rgba(108,99,255,0.5);transform:translateY(-1px)}
+
+/* RESULT CARD */
+.result-card{background:linear-gradient(135deg,rgba(108,99,255,0.08),rgba(56,189,248,0.05));border:1px solid rgba(108,99,255,0.2);border-radius:20px;padding:28px;margin-top:20px;display:none;animation:fadeUp 0.5s ease}
+.result-card.show{display:block}
+.personality-type{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:4px}
+.personality-emoji{font-size:48px;margin-bottom:16px;display:block;animation:bounce 0.5s ease}
+@keyframes bounce{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.score-row{display:flex;align-items:center;gap:12px;margin:16px 0}
+.score-label{font-size:13px;color:var(--text2);min-width:100px}
+.score-bar{flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.score-fill{height:100%;border-radius:4px;transition:width 1.5s cubic-bezier(0.34,1.56,0.64,1)}
+.score-val{font-size:14px;font-weight:600;min-width:40px;text-align:right}
+.insight-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:6px 14px;border-radius:20px;font-size:12px;border:1px solid}
+.chip-warn{background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.3);color:#f59e0b}
+.chip-good{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3);color:#10b981}
+.chip-info{background:rgba(108,99,255,0.08);border-color:rgba(108,99,255,0.3);color:#a78bfa}
+
+/* PG LISTINGS */
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.pg-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer}
+.pg-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px var(--glow)}
+.pg-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.pg-match{position:absolute;top:10px;right:10px;background:rgba(16,185,129,0.9);color:white;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+.pg-body{padding:16px}
+.pg-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+.pg-loc{font-size:12px;color:var(--text3);margin-bottom:10px}
+.pg-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pg-tag{font-size:10px;padding:3px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2)}
+.pg-price{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent2);margin-top:10px}
+
+/* COMPLAINT SYSTEM */
+.complaint-input{width:100%;padding:14px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;resize:vertical;min-height:100px;outline:none;transition:border 0.2s}
+.complaint-input:focus{border-color:var(--accent)}
+.urgency-tags{display:flex;gap:8px;margin:12px 0}
+.urgency-tag{padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.urgency-tag.sel-high{background:rgba(239,68,68,0.15);border-color:#ef4444;color:#ef4444}
+.urgency-tag.sel-med{background:rgba(245,158,11,0.15);border-color:#f59e0b;color:#f59e0b}
+.urgency-tag.sel-low{background:rgba(16,185,129,0.15);border-color:#10b981;color:#10b981}
+.complaint-result{background:var(--card2);border:1px solid var(--border2);border-radius:16px;padding:20px;margin-top:16px;display:none;animation:fadeUp 0.4s ease}
+.complaint-result.show{display:block}
+.cr-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.urgency-badge{padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px;letter-spacing:1px}
+.urg-high{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);color:#ef4444}
+.urg-med{background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#f59e0b}
+.urg-low{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#10b981}
+.escalation-timeline{margin-top:16px}
+.esc-step{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.esc-step:last-child{border-bottom:none}
+.esc-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.esc-dot-wait{background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.4)}
+.esc-dot-now{background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);animation:ring 1.5s infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.esc-info h4{font-size:14px;font-weight:500;margin-bottom:2px}
+.esc-info p{font-size:12px;color:var(--text3)}
+
+/* CHATBOT */
+.chat-container{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;height:480px;display:flex;flex-direction:column}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--card2)}
+.chat-avatar{width:36px;height:36px;background:linear-gradient(135deg,#6c63ff,#38bdf8);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.chat-name{font-weight:600;font-size:14px}
+.chat-status{font-size:11px;color:var(--green)}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;animation:fadeUp 0.3s ease}
+.msg-ai{background:var(--card2);border:1px solid var(--border);border-radius:16px 16px 16px 4px;align-self:flex-start}
+.msg-user{background:linear-gradient(135deg,#6c63ff,#4f46e5);border-radius:16px 16px 4px 16px;align-self:flex-end;color:white}
+.chat-input-row{display:flex;gap:10px;padding:16px;border-top:1px solid var(--border);background:var(--card2)}
+.chat-inp{flex:1;padding:12px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s}
+.chat-inp:focus{border-color:var(--accent)}
+.chat-send{padding:12px 20px;background:linear-gradient(135deg,#6c63ff,#4f46e5);border:none;border-radius:12px;color:white;cursor:pointer;font-size:16px;transition:all 0.2s}
+.chat-send:hover{box-shadow:0 0 20px rgba(108,99,255,0.4)}
+.typing{display:flex;gap:4px;padding:8px 12px}
+.typing span{width:6px;height:6px;background:var(--text3);border-radius:50%;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:0.2s}
+.typing span:nth-child(3){animation-delay:0.4s}
+@keyframes blink{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}
+.quick-chips{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.qchip{padding:6px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--text2);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.qchip:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.dash-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:all 0.3s}
+.dash-card:hover{border-color:var(--accent);box-shadow:0 4px 24px var(--glow)}
+.dash-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:4px}
+.dash-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.dash-change{font-size:12px;margin-top:8px}
+.up{color:var(--green)}
+.dn{color:var(--red)}
+.dash-chart-row{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.dash-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+.dash-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.complaint-list{display:flex;flex-direction:column;gap:10px}
+.cl-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.cl-priority{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cl-high{background:#ef4444}
+.cl-med{background:#f59e0b}
+.cl-low{background:#10b981}
+.cl-text{flex:1;font-size:13px}
+.cl-time{font-size:11px;color:var(--text3)}
+.cl-status{font-size:11px;padding:3px 10px;border-radius:20px}
+.cl-open{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.3)}
+.cl-resolved{background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.3)}
+.occupancy-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.room-cell{height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.room-cell:hover{transform:scale(1.05)}
+.room-occ{background:rgba(108,99,255,0.2);border:1px solid rgba(108,99,255,0.3);color:#a78bfa}
+.room-free{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);color:#10b981}
+.room-maintain{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#ef4444}
+
+/* PAYMENT */
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pay-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.pay-table{width:100%;border-collapse:collapse}
+.pay-table th{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.pay-table td{padding:12px;font-size:13px;border-bottom:1px solid var(--border)}
+.pay-table tr:last-child td{border-bottom:none}
+.pay-table tr:hover td{background:var(--bg3)}
+.pay-status{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.paid{background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.3)}
+.due{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.3)}
+.pending{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.3)}
+.btn-pay{padding:10px 20px;background:linear-gradient(135deg,#6c63ff,#4f46e5);border:none;border-radius:10px;color:white;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-pay:hover{box-shadow:0 0 20px rgba(108,99,255,0.4)}
+
+/* DONUT CHART */
+.donut-wrap{text-align:center}
+.donut-svg{width:160px;height:160px}
+.donut-center{font-family:'Syne',sans-serif;font-size:24px;font-weight:800}
+
+/* QUIZ OPTIONS */
+.quiz-option{width:100%;text-align:left;padding:14px 18px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.quiz-option:hover{border-color:var(--accent);background:rgba(108,99,255,0.08);color:var(--text)}
+.quiz-option.selected{border-color:var(--accent);background:rgba(108,99,255,0.15);color:var(--accent2)}
+.quiz-option .opt-letter{width:28px;height:28px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;transition:all 0.2s}
+.quiz-option.selected .opt-letter{background:var(--accent);color:white}
+
+/* ADD ROOM MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:999;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border2);border-radius:24px;padding:36px;width:100%;max-width:500px;animation:fadeUp 0.3s ease;position:relative}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.modal-close{position:absolute;top:20px;right:20px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:18px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{color:var(--text);border-color:var(--accent)}
+.modal-field{margin-bottom:16px}
+.modal-field label{display:block;font-size:12px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.modal-input{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s}
+.modal-input:focus{border-color:var(--accent)}
+.modal-input option{background:var(--bg2)}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;bottom:32px;right:32px;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px 22px;border-radius:14px;font-size:14px;font-weight:500;z-index:9999;display:none;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(16,185,129,0.3);animation:fadeUp 0.3s ease}
+.toast.show{display:flex}
+.toast-icon{font-size:20px}
+
+@keyframes growBar{from{width:0}to{width:var(--w)}}
+
+/* LOADING SPINNER */
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:8px}
+
+/* FEATURE CHIPS */
+.features-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:all 0.3s;cursor:default}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px var(--glow)}
+.feat-icon{font-size:28px;margin-bottom:12px}
+.feat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:6px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.feat-tag{display:inline-block;margin-top:10px;padding:3px 10px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);border-radius:20px;font-size:11px;color:var(--accent2)}
+
+/* BACKGROUND GLOW ORBS */
+.glow-orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:0.15}
+.orb1{width:400px;height:400px;background:#6c63ff;top:-100px;right:-100px}
+.orb2{width:300px;height:300px;background:#38bdf8;bottom:100px;left:-50px}
+.orb3{width:200px;height:200px;background:#a78bfa;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* ROOMMATE CARD */
+.roommate-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;transition:all 0.3s}
+.roommate-card:hover{border-color:var(--accent);box-shadow:0 4px 24px var(--glow)}
+.rm-avatar{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.rm-compat{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.rm-bar{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:4px}
+.rm-fill{height:100%;border-radius:3px;transition:width 1s ease}
+
+/* PG SELECT CARDS */
+.pg-select-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.pg-select-card:hover{border-color:var(--accent);background:rgba(108,99,255,0.05);transform:translateY(-2px)}
+.pg-select-card.selected{border-color:var(--accent);background:rgba(108,99,255,0.1);box-shadow:0 0 20px var(--glow)}
+</style>
+</head>
+<body>
+
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+<div class="glow-orb orb3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🏠</div>
+    <div>
+      <div class="logo-text">StayGenie AI</div>
+      <div class="logo-tag">Smart PG Platform</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('home',this)">Home</button>
+    <button class="nav-tab" onclick="switchTab('ai',this)">AI Match</button>
+    <button class="nav-tab" onclick="switchTab('complaints',this)">Complaints</button>
+    <button class="nav-tab" onclick="switchTab('chatbot',this)">AI Chat</button>
+    <button class="nav-tab" onclick="switchTab('dashboard',this)">Dashboard</button>
+    <button class="nav-tab" onclick="switchTab('payments',this)">Payments</button>
+    <button class="nav-tab" onclick="switchTab('subscription',this)" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));border:1px solid rgba(245,158,11,0.3);color:#f59e0b">⭐ Plans</button>
+  </div>
+  <div class="nav-right">
+    <div class="badge-live">AI LIVE</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="section active" id="tab-home">
+  <div class="hero">
+    <div class="hero-badge">🏠 Smart Living · AI-Powered PG Platform</div>
+    <h1>From Confusion<br>to <span>Comfort</span></h1>
+    <p>The first AI-powered PG management system that understands your lifestyle, matches your tribe, and solves problems before they explode.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="switchTab('ai',document.querySelectorAll('.nav-tab')[1])">🧠 Find My Perfect PG</button>
+      <button class="btn-secondary" onclick="switchTab('dashboard',document.querySelectorAll('.nav-tab')[4])">📊 View Dashboard</button>
+    </div>
+    <div class="orbit-container">
+      <div class="orbit-ring"><div class="orbit-dot" style="background:#6c63ff"></div></div>
+      <div class="orbit-ring"><div class="orbit-dot" style="background:#38bdf8"></div></div>
+      <div class="orbit-core">🏠</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="sc1">0</div><div class="stat-label">PGs Listed</div></div>
+    <div class="stat-card"><div class="stat-num" id="sc2">0</div><div class="stat-label">Students Matched</div></div>
+    <div class="stat-card"><div class="stat-num" id="sc3">0</div><div class="stat-label">Complaints Resolved</div></div>
+    <div class="stat-card"><div class="stat-num" id="sc4">0%</div><div class="stat-label">Satisfaction Rate</div></div>
+  </div>
+
+  <div class="section-title">Why StayGenie AI?</div>
+  <div class="section-sub">Real problems. Intelligent solutions. Visible results.</div>
+  <div class="features-row">
+    <div class="feature-card"><div class="feat-icon">🧬</div><div class="feat-title">Personality Intelligence</div><div class="feat-desc">AI profiles your lifestyle: sleep cycle, habits, social style — and matches you with compatible roommates & PGs.</div><div class="feat-tag">CORE AI</div></div>
+    <div class="feature-card"><div class="feat-icon">⚠️</div><div class="feat-title">Smart Complaint Engine</div><div class="feat-desc">Detects urgency, emotion, and severity from your complaint text — auto-escalates without delay.</div><div class="feat-tag">NLP AI</div></div>
+    <div class="feature-card"><div class="feat-icon">🤖</div><div class="feat-title">24/7 AI Chatbot</div><div class="feat-desc">Powered by Claude. Ask anything — best PG, complaints status, payment queries — in natural language.</div><div class="feat-tag">LIVE AI</div></div>
+    <div class="feature-card"><div class="feat-icon">📊</div><div class="feat-title">Admin Intelligence</div><div class="feat-desc">Real-time dashboard with occupancy tracking, complaint analytics, staff assignment and revenue insights.</div><div class="feat-tag">DASHBOARD</div></div>
+    <div class="feature-card"><div class="feat-icon">⏱️</div><div class="feat-title">Auto Escalation</div><div class="feat-desc">24hr → staff notified. 48hr → admin escalated. 72hr → owner alert. Zero issues fall through the cracks.</div><div class="feat-tag">AUTOMATION</div></div>
+    <div class="feature-card"><div class="feat-icon">💳</div><div class="feat-title">Payment Tracking</div><div class="feat-desc">Students pay, track history. Owners see dues, pending payments, and revenue trends — all in one place.</div><div class="feat-tag">FINTECH</div></div>
+  </div>
+</div>
+
+<!-- AI MATCH -->
+<div class="section" id="tab-ai">
+  <div class="section-title">🧠 AI Roommate Compatibility Matcher</div>
+  <div class="section-sub">Step 1: Pick your PG → Step 2: Answer lifestyle questions → Find your most compatible roommates</div>
+
+  <!-- STEP 1: SELECT PG -->
+  <div class="ai-card" id="pgSelectCard">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px">🏠 Step 1 — Choose Your PG</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:20px">Select the PG you've joined or are considering joining</div>
+    <div class="pg-grid" id="pgSelectGrid" style="margin-top:0"></div>
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+      <div class="ai-label">Or enter PG name manually</div>
+      <div style="display:flex;gap:10px">
+        <input class="ai-input" id="manualPGInput" placeholder="e.g. Sunrise PG, Koramangala" style="flex:1">
+        <button class="btn-primary" onclick="selectManualPG()" style="padding:12px 20px;font-size:13px">Select →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: QUIZ -->
+  <div class="ai-card" id="quizCard" style="display:none">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:24px" id="selectedPGEmoji">🏠</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px" id="selectedPGName">PG Name</div>
+        <div style="font-size:12px;color:var(--accent2)">Step 2 — Lifestyle Compatibility Quiz</div>
+      </div>
+      <button class="btn-secondary" onclick="backToPGSelect()" style="margin-left:auto;padding:6px 14px;font-size:12px">← Change PG</button>
+    </div>
+    <div id="quizProgress" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:13px;color:var(--text2)" id="quizProgressLabel">Question 1 of 6</span>
+        <span style="font-size:13px;color:var(--accent2)" id="quizPct">0%</span>
+      </div>
+      <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
+        <div id="quizBar" style="height:100%;background:linear-gradient(90deg,#6c63ff,#38bdf8);border-radius:3px;transition:width 0.4s ease;width:0%"></div>
+      </div>
+    </div>
+    <div id="quizQuestionArea">
+      <div style="font-size:13px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px" id="quizCategory">Psychology</div>
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;line-height:1.4" id="quizQ">Loading...</div>
+      <div style="font-size:13px;color:var(--text3);margin-bottom:24px" id="quizHint"></div>
+      <div id="quizOptions" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div id="quizNav" style="display:flex;justify-content:space-between;align-items:center;margin-top:24px">
+      <button class="btn-secondary" id="quizPrevBtn" onclick="quizPrev()" style="padding:10px 24px;font-size:13px;display:none">← Back</button>
+      <div style="flex:1"></div>
+      <button class="btn-primary" id="quizNextBtn" onclick="quizNext()" style="padding:10px 24px;font-size:13px;opacity:0.4;cursor:not-allowed" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: ROOMMATE RESULT -->
+  <div class="result-card" id="aiResult">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+      <div id="personalityEmoji" class="personality-emoji" style="margin:0;font-size:48px">🎓</div>
+      <div>
+        <div style="font-size:12px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Your PG Personality Type</div>
+        <div class="personality-type" id="personalityName">Analysing...</div>
+      </div>
+    </div>
+    <div style="color:var(--text2);font-size:14px;margin-bottom:20px;line-height:1.7;background:var(--bg3);border-radius:12px;padding:16px;border:1px solid var(--border)" id="personalityDesc">AI is analysing your psychological patterns...</div>
+    <div id="scoreRows"></div>
+    <div class="insight-chips" id="insightChips"></div>
+
+    <!-- ROOMMATE MATCHES (new) -->
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border)">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-bottom:6px">🤝 Best Roommate Matches in <span id="roommatesPGName">Your PG</span></div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:16px">These residents have the highest lifestyle compatibility with you</div>
+      <div id="roommateGrid" style="display:flex;flex-direction:column;gap:12px"><div style="color:var(--text3);font-size:14px">Finding compatible roommates...</div></div>
+    </div>
+
+    <button class="btn-secondary" onclick="retakeQuiz()" style="margin-top:20px;width:100%;padding:12px">🔄 Start Over</button>
+  </div>
+</div>
+
+<!-- COMPLAINTS -->
+<div class="section" id="tab-complaints">
+  <div class="section-title">😤 Smart Complaint System</div>
+  <div class="section-sub">Describe your issue — our AI reads emotion, detects urgency, auto-escalates & tracks resolution progress</div>
+
+  <div class="ai-card">
+    <div class="ai-label">Describe Your Problem</div>
+    <textarea class="complaint-input" id="complaintText" placeholder="e.g. Water leakage in my room since 2 days, I am very frustrated. Nobody is listening to my complaint..."></textarea>
+    <div class="ai-label" style="margin-top:16px">Quick Category</div>
+    <div class="urgency-tags">
+      <button class="urgency-tag" onclick="selectCat(this,'maintenance')">🔧 Maintenance</button>
+      <button class="urgency-tag" onclick="selectCat(this,'water')">💧 Water/Power</button>
+      <button class="urgency-tag" onclick="selectCat(this,'food')">🍽️ Food Quality</button>
+      <button class="urgency-tag" onclick="selectCat(this,'security')">🔒 Security</button>
+      <button class="urgency-tag" onclick="selectCat(this,'roommate')">🧑 Roommate</button>
+      <button class="urgency-tag" onclick="selectCat(this,'hygiene')">🧹 Hygiene</button>
+    </div>
+    <button class="btn-ai" onclick="analyzeComplaint()">🤖 Analyse & Submit Complaint</button>
+  </div>
+
+  <div class="complaint-result" id="complaintResult">
+    <div class="cr-header">
+      <div style="font-size:32px" id="complaintEmoji">⚠️</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px" id="complaintTitle">Complaint Analysed</div>
+        <div style="font-size:13px;color:var(--text2)" id="complaintSub">AI has processed your complaint</div>
+      </div>
+      <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <div class="urgency-badge" id="urgencyBadge">HIGH</div>
+        <div style="font-size:11px;color:var(--text3)" id="allocatedTo">Allocated to: —</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin:16px 0">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Urgency</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px" id="urgencyVal">HIGH</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Emotion</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px" id="emotionVal">FRUSTRATED</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">Ticket ID</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px" id="ticketId">#SG001</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">ETA</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px" id="complaintETA">24 hrs</div>
+      </div>
+    </div>
+    <!-- PROGRESS BAR -->
+    <div style="margin:16px 0">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px">
+        <span>Resolution Progress</span><span id="progressPct">15%</span>
+      </div>
+      <div style="height:8px;background:var(--bg3);border-radius:4px;overflow:hidden">
+        <div id="complaintProgressBar" style="height:100%;width:15%;background:linear-gradient(90deg,#6c63ff,#38bdf8);border-radius:4px;transition:width 0.8s ease"></div>
+      </div>
+    </div>
+    <div class="ai-label">Auto Escalation Timeline</div>
+    <div class="escalation-timeline" id="escalationTimeline"></div>
+  </div>
+
+  <!-- COMPLAINT TRACKER (all active complaints with progress) -->
+  <div style="margin-top:32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="section-title" style="font-size:22px;margin-bottom:0">📊 Live Complaint Tracker</div>
+      <select class="ai-select" id="complaintSortFilter" style="padding:8px 12px;font-size:12px;width:160px" onchange="renderHistory()">
+        <option value="priority">Sort: Priority</option>
+        <option value="recent">Sort: Most Recent</option>
+        <option value="open">Show: Open Only</option>
+        <option value="resolved">Show: Resolved</option>
+      </select>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:0" id="complaintHistory"></div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="section" id="tab-chatbot">
+  <div class="section-title">🤖 StayGenie AI Assistant</div>
+  <div class="section-sub">Powered by Claude AI · Ask anything about PGs, complaints, payments</div>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <div class="chat-name">Genie AI</div>
+        <div class="chat-status">● Online · Powered by Claude</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-ai">👋 Hi! I'm <strong>Genie</strong>, your AI PG assistant. Ask me anything — best PG recommendations, complaint status, payment help, or roommate advice!</div>
+    </div>
+    <div class="quick-chips">
+      <button class="qchip" onclick="quickAsk('Best PG under ₹7000 in Koramangala')">Best PG under ₹7000</button>
+      <button class="qchip" onclick="quickAsk('How do I file a complaint?')">How to file complaint?</button>
+      <button class="qchip" onclick="quickAsk('What amenities should I look for in a PG?')">PG amenities guide</button>
+      <button class="qchip" onclick="quickAsk('Tips for finding a good roommate')">Roommate tips</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-inp" id="chatInput" placeholder="Ask Genie anything..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="section" id="tab-dashboard">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+    <div>
+      <div class="section-title">📊 Management Dashboard</div>
+      <div class="section-sub" style="margin-bottom:0">Real-time insights for PG owners and admins</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-secondary" style="padding:8px 16px;font-size:13px">Export</button>
+      <button class="btn-primary" style="padding:8px 16px;font-size:13px" onclick="openAddRoom()">+ Add Room</button>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card"><div class="dash-num" style="color:#a78bfa">48</div><div class="dash-label">Total Rooms</div><div class="dash-change up">↑ 4 this month</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#10b981">41</div><div class="dash-label">Occupied</div><div class="dash-change up">↑ 85% occupancy</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#f59e0b">7</div><div class="dash-label">Open Complaints</div><div class="dash-change dn">↓ 3 resolved today</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#38bdf8">₹3.2L</div><div class="dash-label">Monthly Revenue</div><div class="dash-change up">↑ 12% vs last month</div></div>
+  </div>
+
+  <div class="dash-chart-row">
+    <div class="dash-section">
+      <div class="dash-section-title">
+        Active Complaints
+        <span style="font-size:12px;color:var(--text3);font-weight:400">Last 7 days</span>
+      </div>
+      <div class="complaint-list" id="dashComplaints"></div>
+    </div>
+    <div class="dash-section">
+      <div class="dash-section-title">Occupancy Map</div>
+      <div style="margin-bottom:12px;font-size:12px;display:flex;gap:12px">
+        <span style="color:#a78bfa">■ Occupied</span>
+        <span style="color:#10b981">■ Available</span>
+        <span style="color:#ef4444">■ Maintenance</span>
+      </div>
+      <div class="occupancy-grid" id="occupancyGrid"></div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--text3);margin-bottom:8px">Revenue Breakdown</div>
+        <div id="revBars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENTS -->
+<div class="section" id="tab-payments">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <div>
+      <div class="section-title">💳 Student Payment Ledger</div>
+      <div class="section-sub" style="margin-bottom:0">Track advance deposits & monthly rent for every checked-in student</div>
+    </div>
+    <button class="btn-primary" style="padding:10px 18px;font-size:13px" onclick="openAddPaymentModal()">+ Record Payment</button>
+  </div>
+
+  <div class="dash-grid" style="margin-bottom:24px;margin-top:20px">
+    <div class="dash-card"><div class="dash-num" style="color:#10b981" id="payCollected">₹2.8L</div><div class="dash-label">Collected (Month)</div><div class="dash-change up">↑ Rent + Advance</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#ef4444" id="payPending">₹48K</div><div class="dash-label">Rent Pending</div><div class="dash-change dn">6 students overdue</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#a78bfa" id="payAdvTotal">₹1.4L</div><div class="dash-label">Total Advances Held</div><div class="dash-change up">↑ Security deposits</div></div>
+    <div class="dash-card"><div class="dash-num" style="color:#38bdf8" id="payStudents">41</div><div class="dash-label">Active Students</div><div class="dash-change up">↑ On time: 35</div></div>
+  </div>
+
+  <!-- STUDENT LEDGER TABLE -->
+  <div class="pay-card" style="margin-bottom:20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px">📋 Student Payment Records</div>
+      <div style="display:flex;gap:8px">
+        <input class="ai-input" id="paySearch" placeholder="Search student or room..." style="width:200px;padding:8px 12px;font-size:13px" oninput="filterStudents()">
+        <select class="ai-select" id="payFilter" style="padding:8px 12px;font-size:13px" onchange="filterStudents()">
+          <option value="all">All Students</option>
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+          <option value="overdue">Overdue</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="pay-table" id="studentLedger" style="min-width:800px">
+        <thead><tr>
+          <th>Student</th><th>Room</th><th>Check-In</th>
+          <th>Advance Paid</th><th>Advance Status</th>
+          <th>Rent/Month</th><th>Last Rent Paid</th><th>Rent Status</th>
+          <th>Actions</th>
+        </tr></thead>
+        <tbody id="studentLedgerBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="payment-grid">
+    <div class="pay-card">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px">📅 Monthly Rent Collection</div>
+      <table class="pay-table" id="payTable"></table>
+    </div>
+    <div class="pay-card">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px">🔴 Dues & Overdue</div>
+      <table class="pay-table" id="duesTable"></table>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+        <div style="font-size:13px;color:var(--text2);margin-bottom:12px">Send Reminder SMS</div>
+        <div style="display:flex;gap:8px">
+          <input class="ai-input" id="smsTarget" placeholder="Student name or room no." style="flex:1">
+          <button class="btn-pay" onclick="sendSMS()">Send SMS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="addPaymentModal">
+  <div class="modal-box" style="max-width:520px">
+    <button class="modal-close" onclick="closeAddPaymentModal()">✕</button>
+    <div class="modal-title">💳 Record Payment</div>
+    <div class="modal-sub">Update a student's advance deposit or monthly rent</div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Student Name</label>
+        <input class="modal-input" id="pmStudent" placeholder="e.g. Arjun Kumar">
+      </div>
+      <div class="modal-field">
+        <label>Room Number</label>
+        <input class="modal-input" id="pmRoom" placeholder="e.g. 301">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Payment Type</label>
+        <select class="modal-input" id="pmType">
+          <option value="rent">Monthly Rent</option>
+          <option value="advance">Advance / Deposit</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Amount (₹)</label>
+        <input class="modal-input" id="pmAmount" type="number" placeholder="e.g. 8500">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Payment Date</label>
+        <input class="modal-input" id="pmDate" type="date">
+      </div>
+      <div class="modal-field">
+        <label>Payment Mode</label>
+        <select class="modal-input" id="pmMode">
+          <option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Cheque</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Notes (optional)</label>
+      <input class="modal-input" id="pmNotes" placeholder="e.g. Partial payment, balance due by 5th">
+    </div>
+    <button class="btn-ai" onclick="submitPayment()" style="margin-top:8px">✅ Record Payment</button>
+  </div>
+</div>
+
+<!-- SUBSCRIPTION PLANS -->
+<div class="section" id="tab-subscription">
+  <div style="text-align:center;padding:40px 0 20px">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:6px 18px;font-size:12px;color:#f59e0b;margin-bottom:16px;letter-spacing:1px">⭐ STAYGENIE PRO — FOR PG OWNERS</div>
+    <div class="section-title" style="font-size:42px;line-height:1.2">Grow Your PG Business<br>with <span style="background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">StayGenie AI</span></div>
+    <div style="color:var(--text2);font-size:16px;max-width:520px;margin:16px auto 0;line-height:1.7">One platform to manage rooms, collect rent, resolve complaints, and match roommates — pay only for what you use.</div>
+  </div>
+
+  <!-- PRICING CARDS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin:40px 0">
+    <!-- STARTER -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;transition:all 0.3s" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='translateY(0)'">
+      <div style="font-size:28px;margin-bottom:12px">🌱</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:6px">Starter</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:20px">For small PGs just getting started</div>
+      <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;margin-bottom:4px">₹499<span style="font-size:16px;color:var(--text3);font-weight:400">/mo</span></div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:24px">Up to 15 rooms · Billed monthly</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Up to 15 rooms</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Complaint tracking</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Basic payment ledger</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> AI Chat (50 queries/mo)</div>
+        <div style="font-size:13px;color:var(--text3);display:flex;align-items:center;gap:8px"><span>✗</span> Roommate matching</div>
+        <div style="font-size:13px;color:var(--text3);display:flex;align-items:center;gap:8px"><span>✗</span> SMS reminders</div>
+      </div>
+      <button class="btn-secondary" onclick="subscribePlan('Starter','₹499/mo')" style="width:100%;padding:12px">Get Started →</button>
+    </div>
+
+    <!-- PRO (FEATURED) -->
+    <div style="background:linear-gradient(135deg,rgba(108,99,255,0.12),rgba(56,189,248,0.08));border:2px solid rgba(108,99,255,0.5);border-radius:20px;padding:32px;position:relative;transition:all 0.3s;transform:scale(1.04)" onmouseenter="this.style.transform='scale(1.07)'" onmouseleave="this.style.transform='scale(1.04)'">
+      <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#6c63ff,#38bdf8);padding:4px 16px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap">MOST POPULAR</div>
+      <div style="font-size:28px;margin-bottom:12px">🚀</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:6px">Pro</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:20px">For growing PGs with serious operations</div>
+      <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">₹1,299<span style="font-size:16px;color:var(--text3);font-weight:400;-webkit-text-fill-color:var(--text3)">/mo</span></div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:24px">Up to 50 rooms · Billed monthly</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Up to 50 rooms</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> AI Complaint engine + progress</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Full student payment ledger</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> AI Roommate matching</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Unlimited SMS reminders</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#10b981">✓</span> Revenue analytics dashboard</div>
+      </div>
+      <button class="btn-primary" onclick="subscribePlan('Pro','₹1,299/mo')" style="width:100%;padding:12px">Upgrade to Pro →</button>
+    </div>
+
+    <!-- ENTERPRISE -->
+    <div style="background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.05));border:1px solid rgba(245,158,11,0.3);border-radius:20px;padding:32px;transition:all 0.3s" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='translateY(0)'">
+      <div style="font-size:28px;margin-bottom:12px">🏢</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px;margin-bottom:6px">Enterprise</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:20px">For PG chains & multi-property owners</div>
+      <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;margin-bottom:4px;color:#f59e0b">₹2,999<span style="font-size:16px;color:var(--text3);font-weight:400">/mo</span></div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:24px">Unlimited rooms · Billed monthly</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> Unlimited rooms & properties</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> Everything in Pro</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> Multi-property dashboard</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> Priority support (4hr SLA)</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> Custom branding</div>
+        <div style="font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px"><span style="color:#f59e0b">✓</span> API access</div>
+      </div>
+      <button style="width:100%;padding:12px;background:linear-gradient(135deg,#f59e0b,#d97706);border:none;border-radius:12px;color:white;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s" onmouseenter="this.style.boxShadow='0 0 30px rgba(245,158,11,0.4)'" onmouseleave="this.style.boxShadow='none'" onclick="subscribePlan('Enterprise','₹2,999/mo')">Contact Sales →</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT FORM (shows on plan select) -->
+  <div id="checkoutSection" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;margin-top:8px;animation:fadeUp 0.4s ease">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;margin-bottom:4px">Complete Your Subscription</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:24px">Selected Plan: <span id="selectedPlanLabel" style="color:var(--accent2);font-weight:600">Pro — ₹1,299/mo</span></div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>PG / Business Name</label>
+        <input class="modal-input" id="subPGName" placeholder="e.g. Sunrise PG, Koramangala">
+      </div>
+      <div class="modal-field">
+        <label>Owner Name</label>
+        <input class="modal-input" id="subOwnerName" placeholder="e.g. Ramesh Shetty">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Phone Number</label>
+        <input class="modal-input" id="subPhone" placeholder="+91 9876543210" type="tel">
+      </div>
+      <div class="modal-field">
+        <label>Email Address</label>
+        <input class="modal-input" id="subEmail" placeholder="owner@pg.com" type="email">
+      </div>
+    </div>
+    <div class="modal-field" style="margin-top:4px">
+      <label>Number of Rooms</label>
+      <input class="modal-input" id="subRooms" placeholder="e.g. 24" type="number">
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <button class="btn-secondary" onclick="document.getElementById('checkoutSection').style.display='none'" style="padding:14px 28px">Cancel</button>
+      <button class="btn-ai" onclick="completeSubscription()" style="flex:1;padding:14px">🔐 Activate Subscription via UPI / Card</button>
+    </div>
+  </div>
+
+  <!-- TRUST SIGNALS -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:24px;margin-bottom:8px">🔒</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:4px">Secure Payments</div>
+      <div style="font-size:12px;color:var(--text3)">UPI, Cards, Net Banking via Razorpay</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:24px;margin-bottom:8px">📞</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:4px">Dedicated Support</div>
+      <div style="font-size:12px;color:var(--text3)">WhatsApp support for all plan owners</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:24px;margin-bottom:8px">🔄</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:4px">Cancel Anytime</div>
+      <div style="font-size:12px;color:var(--text3)">No lock-in. Cancel before next billing</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center">
+      <div style="font-size:24px;margin-bottom:8px">🚀</div>
+      <div style="font-weight:600;font-size:14px;margin-bottom:4px">Setup in 10 min</div>
+      <div style="font-size:12px;color:var(--text3)">Onboarding call included for Pro & Enterprise</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ROOM MODAL -->
+
+<div class="modal-overlay" id="addRoomModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAddRoom()">✕</button>
+    <div class="modal-title">➕ Add New Room</div>
+    <div class="modal-sub">Configure room details and availability for your PG</div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Room Number</label>
+        <input class="modal-input" id="roomNumber" placeholder="e.g. 305">
+      </div>
+      <div class="modal-field">
+        <label>Floor</label>
+        <input class="modal-input" id="roomFloor" placeholder="e.g. 3rd Floor">
+      </div>
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>Room Type</label>
+        <select class="modal-input" id="roomType">
+          <option value="">Select type...</option>
+          <option>Single Occupancy</option>
+          <option>Double Sharing</option>
+          <option>Triple Sharing</option>
+          <option>Dormitory (4+)</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>Monthly Rent (₹)</label>
+        <input class="modal-input" id="roomRent" placeholder="e.g. 8500" type="number">
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Area / Location Block</label>
+      <select class="modal-input" id="roomArea">
+        <option value="">Select area...</option>
+        <option>Koramangala</option>
+        <option>HSR Layout</option>
+        <option>Indiranagar</option>
+        <option>BTM Layout</option>
+        <option>Electronic City</option>
+        <option>Whitefield</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Amenities</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px" id="amenityCheckboxes">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="AC"> AC</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="WiFi"> WiFi</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="Meals"> Meals</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="Laundry"> Laundry</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="Gym"> Gym</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);cursor:pointer"><input type="checkbox" value="CCTV"> CCTV</label>
+      </div>
+    </div>
+    <div class="modal-field">
+      <label>Availability Status</label>
+      <select class="modal-input" id="roomStatus">
+        <option value="free">Available Now</option>
+        <option value="occ">Occupied</option>
+        <option value="maintain">Under Maintenance</option>
+      </select>
+    </div>
+    <button class="btn-ai" onclick="submitAddRoom()" style="margin-top:8px">🏠 Add Room to System</button>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toastMsg">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastText">Done!</span>
+</div>
+
+<script>
+const API_URL = "https://api.anthropic.com/v1/messages";
+const API_HEADERS = {
+  "Content-Type": "application/json",
+  "anthropic-version": "2023-06-01",
+  "anthropic-dangerous-direct-browser-access": "true"
+};
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// COUNTER ANIMATION
+function animateCount(el, end, prefix='', suffix='') {
+  let start = 0, dur = 1500, step = 16;
+  let inc = end / (dur / step);
+  let timer = setInterval(() => {
+    start = Math.min(start + inc, end);
+    el.textContent = prefix + Math.floor(start).toLocaleString() + suffix;
+    if (start >= end) clearInterval(timer);
+  }, step);
+}
+setTimeout(() => {
+  animateCount(document.getElementById('sc1'), 1240);
+  animateCount(document.getElementById('sc2'), 8400);
+  animateCount(document.getElementById('sc3'), 3200);
+  animateCount(document.getElementById('sc4'), 97, '', '%');
+}, 300);
+
+// ── TOAST HELPER ────────────────────────────────────────
+function showToast(msg, icon = '✅', duration = 3500) {
+  const t = document.getElementById('toastMsg');
+  document.getElementById('toastText').textContent = msg;
+  document.getElementById('toastIcon').textContent = icon;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── ADD ROOM MODAL ───────────────────────────────────────
+function openAddRoom() {
+  document.getElementById('addRoomModal').classList.add('show');
+}
+function closeAddRoom() {
+  document.getElementById('addRoomModal').classList.remove('show');
+}
+document.getElementById('addRoomModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddRoom();
+});
+
+function submitAddRoom() {
+  const num = document.getElementById('roomNumber').value.trim();
+  const floor = document.getElementById('roomFloor').value.trim();
+  const type = document.getElementById('roomType').value;
+  const rent = document.getElementById('roomRent').value.trim();
+  const area = document.getElementById('roomArea').value;
+  const status = document.getElementById('roomStatus').value;
+
+  if (!num || !type || !rent || !area) {
+    showToast('Please fill all required fields!', '⚠️', 2500);
+    return;
+  }
+
+  // Add to occupancy grid visually
+  const grid = document.getElementById('occupancyGrid');
+  const cell = document.createElement('div');
+  cell.className = `room-cell room-${status}`;
+  cell.textContent = num;
+  cell.title = `${area} · ${type} · ₹${parseInt(rent).toLocaleString()}/mo`;
+  grid.appendChild(cell);
+
+  // Update total rooms counter
+  const totalEl = document.querySelector('.dash-card .dash-num[style*="a78bfa"]');
+  if (totalEl) totalEl.textContent = parseInt(totalEl.textContent) + 1;
+
+  closeAddRoom();
+  // Reset fields
+  ['roomNumber','roomFloor','roomRent'].forEach(id => document.getElementById(id).value = '');
+  ['roomType','roomArea'].forEach(id => document.getElementById(id).selectedIndex = 0);
+  document.getElementById('roomStatus').selectedIndex = 0;
+  document.querySelectorAll('#amenityCheckboxes input[type=checkbox]').forEach(c => c.checked = false);
+
+  showToast(`Room ${num} (${area}) added successfully!`, '🏠');
+}
+
+// ── SMS REMINDER ─────────────────────────────────────────
+function sendSMS() {
+  const target = document.getElementById('smsTarget').value.trim();
+  if (!target) { showToast('Enter a student name or room number!', '⚠️', 2500); return; }
+
+  const btn = document.querySelector('[onclick="sendSMS()"]');
+  const orig = btn.textContent;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.disabled = false;
+    document.getElementById('smsTarget').value = '';
+    showToast(`📱 SMS sent to ${target}: "Your rent payment of ₹8,500 is due. Please pay at your earliest. – StayGenie AI"`, '📤', 4500);
+  }, 1500);
+}
+
+// ── PSYCHOLOGICAL QUIZ ───────────────────────────────────
+const quizQuestions = [
+  {
+    cat: '🧬 Identity',
+    q: "You just moved to a new city. What's the first thing you do on Day 1?",
+    hint: "Trust your gut — there's no wrong answer.",
+    options: [
+      { text: 'Explore the neighbourhood alone at your own pace', tags: ['introvert','explorer'] },
+      { text: 'Call a friend and ask them to come visit soon', tags: ['social','comfort'] },
+      { text: 'Find the nearest café and set up your workstation', tags: ['focused','independent'] },
+      { text: 'Introduce yourself to every neighbour and flatmate', tags: ['extrovert','connector'] }
+    ]
+  },
+  {
+    cat: '🌙 Rhythm',
+    q: "It's 11 PM on a Tuesday. Where are you most likely to be found?",
+    hint: 'Your natural rhythm matters more than your schedule.',
+    options: [
+      { text: 'Deep in bed, lights off by 10:30 sharp', tags: ['early_bird','structured'] },
+      { text: 'Headphones on, grinding on a project or assignment', tags: ['night_owl','focused'] },
+      { text: 'In the common area, chatting or watching something', tags: ['social','extrovert'] },
+      { text: 'Scrolling, half-studying, half-relaxing — hybrid mode', tags: ['flexible','ambivert'] }
+    ]
+  },
+  {
+    cat: '🧹 Environment',
+    q: 'Your roommate leaves dishes in the sink for 2 days. How do you feel?',
+    hint: "Be honest — what's your true inner reaction?",
+    options: [
+      { text: "Extremely uncomfortable — I'd clean it and leave a note", tags: ['strict_clean','conflict_avoider'] },
+      { text: "Mildly bothered — I'd mention it calmly after a day", tags: ['moderate_clean','assertive'] },
+      { text: 'Annoyed enough to have a direct conversation immediately', tags: ['direct','high_standards'] },
+      { text: "Not really bothered — I'll clean when I feel like it too", tags: ['relaxed','easygoing'] }
+    ]
+  },
+  {
+    cat: '🎭 Social Energy',
+    q: 'After a long day of classes or work, what recharges you?',
+    hint: 'This reveals your social battery type.',
+    options: [
+      { text: 'Absolute silence — my room, my rules, no disturbances', tags: ['introvert','solo_recharger'] },
+      { text: 'Low-key hang with 1-2 close people', tags: ['ambivert','selective_social'] },
+      { text: 'A group dinner or common room session with flatmates', tags: ['extrovert','social_recharger'] },
+      { text: 'A walk, workout, or podcast — alone but active', tags: ['independent','active_introvert'] }
+    ]
+  },
+  {
+    cat: '💸 Value System',
+    q: 'When choosing a PG, what would you trade-off for a lower price?',
+    hint: 'Your trade-off reveals what truly matters to you.',
+    options: [
+      { text: "Location — I don't mind commuting if the room is good", tags: ['comfort_first','budget_smart'] },
+      { text: "Privacy — I'm okay with more roommates to save money", tags: ['social','budget_flexible'] },
+      { text: 'Amenities — WiFi and AC are non-negotiable for me', tags: ['tech_dependent','comfort_seeker'] },
+      { text: "Nothing — I pay for what I want and won't compromise", tags: ['premium','high_standards'] }
+    ]
+  },
+  {
+    cat: '🌀 Stress Response',
+    q: 'Exam season hits. Your PG gets noisy at night. What do you do?',
+    hint: 'This reveals how you handle conflict and pressure.',
+    options: [
+      { text: 'Put on noise-cancelling headphones and adapt silently', tags: ['introvert','adapts_internally'] },
+      { text: 'Politely but firmly ask flatmates to keep it down', tags: ['assertive','direct'] },
+      { text: 'Move to a café or library — I work better outside anyway', tags: ['independent','flexible_workspace'] },
+      { text: 'Join the chaos — I can study anywhere when motivated', tags: ['resilient','extrovert'] }
+    ]
+  }
+];
+
+let quizAnswers = [];
+let currentQ = 0;
+
+function initQuiz() {
+  quizAnswers = new Array(quizQuestions.length).fill(null);
+  currentQ = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizQuestions[currentQ];
+  const total = quizQuestions.length;
+  const pct = Math.round((currentQ / total) * 100);
+
+  document.getElementById('quizProgressLabel').textContent = `Question ${currentQ + 1} of ${total}`;
+  document.getElementById('quizPct').textContent = pct + '%';
+  document.getElementById('quizBar').style.width = pct + '%';
+  document.getElementById('quizCategory').textContent = q.cat;
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizHint').textContent = '💡 ' + q.hint;
+
+  const selectedIdx = quizAnswers[currentQ];
+
+  document.getElementById('quizOptions').innerHTML = q.options.map((o, i) => `
+    <button class="quiz-option ${selectedIdx === i ? 'selected' : ''}" onclick="selectOption(${i})">
+      <span class="opt-letter">${String.fromCharCode(65 + i)}</span>
+      <span>${o.text}</span>
+    </button>
+  `).join('');
+
+  const prevBtn = document.getElementById('quizPrevBtn');
+  const nextBtn = document.getElementById('quizNextBtn');
+
+  prevBtn.style.display = currentQ > 0 ? 'block' : 'none';
+
+  if (currentQ === total - 1) {
+    nextBtn.textContent = '✨ Analyse My Vibe →';
+  } else {
+    nextBtn.textContent = 'Next →';
+  }
+
+  const hasAnswer = quizAnswers[currentQ] !== null;
+  nextBtn.disabled = !hasAnswer;
+  nextBtn.style.opacity = hasAnswer ? '1' : '0.4';
+  nextBtn.style.cursor = hasAnswer ? 'pointer' : 'not-allowed';
+}
+
+function selectOption(idx) {
+  quizAnswers[currentQ] = idx;
+  renderQuizQuestion();
+}
+
+function quizNext() {
+  if (quizAnswers[currentQ] === null) return;
+  if (currentQ < quizQuestions.length - 1) {
+    currentQ++;
+    renderQuizQuestion();
+  } else {
+    runAIMatch();
+  }
+}
+
+function quizPrev() {
+  if (currentQ > 0) { currentQ--; renderQuizQuestion(); }
+}
+
+function retakeQuiz() {
+  // handled by new retakeQuiz below
+  document.getElementById('aiResult').classList.remove('show');
+  document.getElementById('pgSelectCard').style.display = 'block';
+  selectedPG = null;
+}
+
+// old runAIMatch placeholder — replaced by new version below
+async function _oldRunAIMatch_unused() {}
+
+initQuiz();
+
+// ── PG SELECT FLOW ──────────────────────────────────────────
+const pgList = [
+  { name: 'Sunrise PG', loc: 'Koramangala, Bengaluru', emoji: '🌅', rooms: 32, price: '₹7,500–₹9,500', tags: ['AC','WiFi','Meals'] },
+  { name: 'Harmony Residency', loc: 'HSR Layout, Bengaluru', emoji: '🏡', rooms: 24, price: '₹8,000–₹10,000', tags: ['WiFi','Gym','CCTV'] },
+  { name: 'Tech Nest PG', loc: 'Electronic City, Bengaluru', emoji: '💻', rooms: 48, price: '₹6,500–₹8,500', tags: ['AC','WiFi','Laundry'] },
+  { name: 'Green Haven', loc: 'Indiranagar, Bengaluru', emoji: '🌿', rooms: 18, price: '₹9,000–₹12,000', tags: ['AC','Meals','Parking'] },
+  { name: 'StarLoft PG', loc: 'BTM Layout, Bengaluru', emoji: '⭐', rooms: 36, price: '₹7,000–₹9,000', tags: ['WiFi','Gym','Meals'] },
+  { name: 'Calm Corner', loc: 'Whitefield, Bengaluru', emoji: '🌙', rooms: 22, price: '₹8,500–₹11,000', tags: ['AC','CCTV','Laundry'] },
+];
+
+let selectedPG = null;
+
+(function renderPGSelectGrid() {
+  const grid = document.getElementById('pgSelectGrid');
+  grid.style.gridTemplateColumns = 'repeat(2,1fr)';
+  grid.innerHTML = pgList.map((pg, i) => `
+    <div class="pg-select-card" id="pgCard_${i}" onclick="selectPG(${i})">
+      <div style="font-size:32px">${pg.emoji}</div>
+      <div style="flex:1">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">${pg.name}</div>
+        <div style="font-size:12px;color:var(--text3);margin:2px 0">📍 ${pg.loc}</div>
+        <div style="font-size:11px;color:var(--accent2)">${pg.rooms} rooms · ${pg.price}/mo</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        ${pg.tags.map(t => `<span style="font-size:10px;padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2)">${t}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+})();
+
+function selectPG(idx) {
+  document.querySelectorAll('.pg-select-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('pgCard_' + idx).classList.add('selected');
+  selectedPG = pgList[idx];
+  setTimeout(() => {
+    document.getElementById('pgSelectCard').style.display = 'none';
+    document.getElementById('selectedPGName').textContent = selectedPG.name + ' · ' + selectedPG.loc;
+    document.getElementById('selectedPGEmoji').textContent = selectedPG.emoji;
+    document.getElementById('quizCard').style.display = 'block';
+    initQuiz();
+  }, 350);
+}
+
+function selectManualPG() {
+  const name = document.getElementById('manualPGInput').value.trim();
+  if (!name) { showToast('Please enter a PG name!','⚠️',2500); return; }
+  selectedPG = { name, loc: 'Your PG', emoji: '🏠', rooms: 0, price: '', tags: [] };
+  document.getElementById('pgSelectCard').style.display = 'none';
+  document.getElementById('selectedPGName').textContent = name;
+  document.getElementById('selectedPGEmoji').textContent = '🏠';
+  document.getElementById('quizCard').style.display = 'block';
+  initQuiz();
+}
+
+function backToPGSelect() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('aiResult').classList.remove('show');
+  document.getElementById('pgSelectCard').style.display = 'block';
+  selectedPG = null;
+}
+
+// ── COMPLAINT SYSTEM UPDATES ──────────────────────────────────
+const staffPool = ['Mohan (Electrician)','Raju (Plumber)','Seema (Housekeeping)','Admin Team','Security Desk'];
+const historyItems = [
+  { text: 'WiFi not working in room 204 since yesterday', urgency: 'MEDIUM', emoji: '⚠️', time: '2 hrs ago', status: 'open', progress: 35, latestUpdate: 'Staff notified · Technician assigned', assignedTo: 'Mohan (Electrician)' },
+  { text: 'No hot water for past 3 days', urgency: 'HIGH', emoji: '😤', time: '1 day ago', status: 'resolved', progress: 100, latestUpdate: 'Issue fixed · Hot water restored', assignedTo: 'Raju (Plumber)' }
+];
+
+function addToHistory(text, urgency, emoji) {
+  const staffAssigned = urgency === 'HIGH' ? staffPool[Math.floor(Math.random()*2)] : staffPool[Math.floor(Math.random()*staffPool.length)];
+  const initProgress = urgency === 'HIGH' ? 20 : urgency === 'MEDIUM' ? 10 : 5;
+  historyItems.unshift({ text: text.substring(0, 70) + (text.length > 70 ? '...' : ''), urgency, emoji, time: 'Just now', status: 'open', progress: initProgress, latestUpdate: 'Complaint received · Being reviewed', assignedTo: staffAssigned });
+  document.getElementById('allocatedTo').textContent = 'Allocated to: ' + staffAssigned;
+  renderHistory();
+}
+
+function renderHistory() {
+  const filter = document.getElementById('complaintSortFilter') ? document.getElementById('complaintSortFilter').value : 'priority';
+  let items = [...historyItems];
+  if (filter === 'open') items = items.filter(h => h.status === 'open');
+  else if (filter === 'resolved') items = items.filter(h => h.status === 'resolved');
+  else if (filter === 'priority') {
+    const order = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+    items.sort((a,b) => order[a.urgency] - order[b.urgency]);
+  } else if (filter === 'recent') {
+    // already in order
+  }
+
+  document.getElementById('complaintHistory').innerHTML = items.map((h,i) => `
+    <div class="cl-item" style="flex-direction:column;align-items:stretch;padding:16px;gap:8px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="cl-priority ${h.urgency === 'HIGH' ? 'cl-high' : h.urgency === 'MEDIUM' ? 'cl-med' : 'cl-low'}" style="width:10px;height:10px"></div>
+        <div style="font-size:18px">${h.emoji}</div>
+        <div class="cl-text" style="flex:1;font-weight:500">${h.text}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="cl-time">${h.time}</div>
+          <div class="cl-status ${h.status === 'resolved' ? 'cl-resolved' : 'cl-open'}">${h.status === 'resolved' ? '✅ Resolved' : '🟡 Open'}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding-left:34px">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:4px">
+            <span>Resolution Progress</span><span>${h.progress}%</span>
+          </div>
+          <div style="height:5px;background:var(--bg3);border-radius:3px;overflow:hidden">
+            <div style="height:100%;width:${h.progress}%;background:${h.urgency==='HIGH'?'#ef4444':h.urgency==='MEDIUM'?'#f59e0b':'#10b981'};border-radius:3px;transition:width 0.8s ease"></div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text2);min-width:140px;text-align:right">👤 ${h.assignedTo}</div>
+      </div>
+      <div style="padding-left:34px;font-size:12px;color:var(--accent2)">📌 Latest: ${h.latestUpdate}</div>
+      ${h.status === 'open' ? `<div style="padding-left:34px;display:flex;gap:8px;margin-top:2px"><button onclick="updateComplaintProgress(${i},25,'Staff working on it')" style="padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:11px;cursor:pointer">Update Progress</button><button onclick="updateComplaintProgress(${i},100,'Issue resolved ✓')" style="padding:4px 10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:6px;color:#10b981;font-size:11px;cursor:pointer">Mark Resolved</button></div>` : ''}
+    </div>
+  `).join('');
+}
+
+function updateComplaintProgress(idx, add, note) {
+  const filter = document.getElementById('complaintSortFilter') ? document.getElementById('complaintSortFilter').value : 'priority';
+  let items = [...historyItems];
+  if (filter === 'open') items = items.filter(h => h.status === 'open');
+  else if (filter === 'resolved') items = items.filter(h => h.status === 'resolved');
+  else if (filter === 'priority') {
+    const order = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+    items.sort((a,b) => order[a.urgency] - order[b.urgency]);
+  }
+  const target = items[idx];
+  const realIdx = historyItems.indexOf(target);
+  if (realIdx === -1) return;
+  historyItems[realIdx].progress = Math.min(100, historyItems[realIdx].progress + add);
+  historyItems[realIdx].latestUpdate = note;
+  if (historyItems[realIdx].progress >= 100) historyItems[realIdx].status = 'resolved';
+  renderHistory();
+  showToast('Complaint status updated!', '📋');
+}
+
+renderHistory();
+
+// ── PAYMENT LEDGER ────────────────────────────────────────────
+const studentData = [
+  { name:'Arjun Kumar', room:'301', checkIn:'Mar 1, 2025', advance:17000, advancePaid:true, rent:8500, lastRentDate:'Apr 28', rentStatus:'paid' },
+  { name:'Priya Sharma', room:'215', checkIn:'Feb 15, 2025', advance:14400, advancePaid:true, rent:7200, lastRentDate:'Apr 27', rentStatus:'paid' },
+  { name:'Rahul Verma', room:'108', checkIn:'Apr 1, 2025', advance:18000, advancePaid:false, rent:9000, lastRentDate:'—', rentStatus:'pending' },
+  { name:'Sneha Patel', room:'402', checkIn:'Jan 10, 2025', advance:16000, advancePaid:true, rent:8000, lastRentDate:'Apr 22', rentStatus:'paid' },
+  { name:'Kiran Das', room:'310', checkIn:'Mar 20, 2025', advance:15000, advancePaid:true, rent:7500, lastRentDate:'Apr 20', rentStatus:'paid' },
+  { name:'Ravi Nair', room:'204', checkIn:'Mar 5, 2025', advance:17000, advancePaid:true, rent:8500, lastRentDate:'Apr 10', rentStatus:'overdue' },
+  { name:'Aisha Khan', room:'317', checkIn:'Feb 1, 2025', advance:14000, advancePaid:true, rent:7000, lastRentDate:'Mar 28', rentStatus:'overdue' },
+  { name:'Mohit Jain', room:'122', checkIn:'Dec 1, 2024', advance:18400, advancePaid:false, rent:9200, lastRentDate:'Mar 15', rentStatus:'overdue' },
+];
+
+function renderStudentLedger(data) {
+  document.getElementById('studentLedgerBody').innerHTML = data.map((s,i) => `
+    <tr>
+      <td style="font-weight:500">${s.name}</td>
+      <td>${s.room}</td>
+      <td style="color:var(--text3);font-size:12px">${s.checkIn}</td>
+      <td style="font-weight:600;color:var(--accent2)">₹${s.advance.toLocaleString()}</td>
+      <td><span class="pay-status ${s.advancePaid?'paid':'pending'}">${s.advancePaid?'✅ Received':'⏳ Pending'}</span></td>
+      <td style="font-weight:600">₹${s.rent.toLocaleString()}/mo</td>
+      <td style="color:var(--text3);font-size:12px">${s.lastRentDate}</td>
+      <td><span class="pay-status ${s.rentStatus}">${s.rentStatus==='paid'?'✅ Paid':s.rentStatus==='overdue'?'🔴 Overdue':'⏳ Pending'}</span></td>
+      <td><button onclick="recordPaymentForStudent('${s.name}','${s.room}')" style="padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif">Update</button></td>
+    </tr>
+  `).join('');
+}
+
+function filterStudents() {
+  const q = document.getElementById('paySearch').value.toLowerCase();
+  const f = document.getElementById('payFilter').value;
+  let filtered = studentData.filter(s => {
+    const matchQ = s.name.toLowerCase().includes(q) || s.room.includes(q);
+    const matchF = f === 'all' || s.rentStatus === f;
+    return matchQ && matchF;
+  });
+  renderStudentLedger(filtered);
+}
+
+renderStudentLedger(studentData);
+
+function openAddPaymentModal() {
+  document.getElementById('pmDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('addPaymentModal').classList.add('show');
+}
+function closeAddPaymentModal() {
+  document.getElementById('addPaymentModal').classList.remove('show');
+}
+document.getElementById('addPaymentModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddPaymentModal();
+});
+
+function recordPaymentForStudent(name, room) {
+  document.getElementById('pmStudent').value = name;
+  document.getElementById('pmRoom').value = room;
+  document.getElementById('pmDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('addPaymentModal').classList.add('show');
+}
+
+function submitPayment() {
+  const student = document.getElementById('pmStudent').value.trim();
+  const room = document.getElementById('pmRoom').value.trim();
+  const type = document.getElementById('pmType').value;
+  const amount = document.getElementById('pmAmount').value.trim();
+  const date = document.getElementById('pmDate').value;
+  const mode = document.getElementById('pmMode').value;
+
+  if (!student || !room || !amount) { showToast('Please fill all required fields!','⚠️',2500); return; }
+
+  // update studentData
+  const idx = studentData.findIndex(s => s.name.toLowerCase() === student.toLowerCase() || s.room === room);
+  if (idx !== -1) {
+    if (type === 'advance') studentData[idx].advancePaid = true;
+    else { studentData[idx].rentStatus = 'paid'; studentData[idx].lastRentDate = new Date(date).toLocaleDateString('en-IN',{month:'short',day:'numeric'}); }
+  }
+
+  closeAddPaymentModal();
+  renderStudentLedger(studentData);
+  showToast(`✅ ₹${parseInt(amount).toLocaleString()} ${type} recorded for ${student} via ${mode}`, '💳', 4000);
+  ['pmStudent','pmRoom','pmAmount','pmNotes'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── AI MATCH — ROOMMATE RESULT ─────────────────────────────────
+async function runAIMatch() {
+  document.getElementById('quizCard').style.display = 'none';
+  const pg = selectedPG || { name: 'Your PG', emoji: '🏠' };
+
+  const summaries = quizAnswers.map((ans, i) => {
+    const q = quizQuestions[i];
+    return `Q${i+1}: "${q.q}" → "${q.options[ans].text}" (tags: ${q.options[ans].tags.join(', ')})`;
+  }).join('\n');
+
+  document.getElementById('aiResult').classList.add('show');
+  document.getElementById('personalityName').textContent = 'Analysing your vibe...';
+  document.getElementById('personalityEmoji').textContent = '⏳';
+  document.getElementById('personalityDesc').textContent = 'Claude AI is reading your psychological patterns...';
+  document.getElementById('scoreRows').innerHTML = '';
+  document.getElementById('insightChips').innerHTML = '';
+  document.getElementById('roommatesPGName').textContent = pg.name;
+  document.getElementById('roommateGrid').innerHTML = '<div style="color:var(--text3);font-size:14px">Finding your best roommate matches...</div>';
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: API_HEADERS,
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: `You are a psychological profiler for StayGenie AI. Analyse the user's quiz answers and respond ONLY with valid JSON (no markdown, no explanation):
+{
+  "name": "personality type name (2-3 words)",
+  "emoji": "single emoji",
+  "desc": "2-3 sentence psychological insight about their lifestyle and living preferences",
+  "scores": [
+    {"label": "Social Harmony", "val": 85, "color": "#6c63ff"},
+    {"label": "Focus Index", "val": 72, "color": "#38bdf8"},
+    {"label": "Adaptability", "val": 90, "color": "#10b981"},
+    {"label": "Comfort Need", "val": 65, "color": "#f59e0b"}
+  ],
+  "chips": ["insight 1 with emoji", "insight 2 with emoji", "insight 3 with emoji"],
+  "roommates": [
+    {"name": "Indian name", "room": "Room 3XX", "avatar": "single emoji", "compat": 94, "traits": ["trait1","trait2","trait3"], "reason": "short 1-line compatibility reason"},
+    {"name": "Indian name", "room": "Room 2XX", "avatar": "single emoji", "compat": 87, "traits": ["trait1","trait2"], "reason": "short 1-line reason"},
+    {"name": "Indian name", "room": "Room 1XX", "avatar": "single emoji", "compat": 79, "traits": ["trait1","trait2"], "reason": "short 1-line reason"}
+  ]
+}`,
+        messages: [{ role: 'user', content: `My quiz answers:\n${summaries}\n\nPG selected: ${pg.name}, ${pg.loc || 'Bengaluru'}\n\nAnalyse my profile and find the 3 most compatible existing residents in this PG who share my mindset and lifestyle.` }]
+      })
+    });
+    const data = await res.json();
+    let raw = data.content?.[0]?.text || '{}';
+    raw = raw.replace(/```json|```/g, '').trim();
+    const r = JSON.parse(raw);
+
+    document.getElementById('personalityEmoji').textContent = r.emoji || '🎓';
+    document.getElementById('personalityName').textContent = r.name || 'Your Vibe Type';
+    document.getElementById('personalityDesc').textContent = r.desc || '';
+
+    document.getElementById('scoreRows').innerHTML = (r.scores || []).map(s => `
+      <div class="score-row">
+        <div class="score-label">${s.label}</div>
+        <div class="score-bar"><div class="score-fill" id="sf_${s.label.replace(/\s/g,'')}" style="width:0%;background:${s.color}"></div></div>
+        <div class="score-val" style="color:${s.color}">${s.val}%</div>
+      </div>`).join('');
+
+    document.getElementById('insightChips').innerHTML = (r.chips || []).map(c =>
+      `<div class="chip chip-info">${c}</div>`).join('');
+
+    document.getElementById('roommateGrid').innerHTML = (r.roommates || []).map(rm => `
+      <div class="roommate-card">
+        <div class="rm-avatar" style="background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(56,189,248,0.1));border:1px solid rgba(108,99,255,0.3)">${rm.avatar}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">${rm.name}</div>
+            <div style="font-size:11px;color:var(--text3)">📍 ${rm.room}</div>
+          </div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:8px">${rm.reason}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${(rm.traits||[]).map(t=>`<span style="font-size:10px;padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text2)">${t}</span>`).join('')}</div>
+          <div class="rm-bar"><div class="rm-fill" style="width:${rm.compat}%;background:linear-gradient(90deg,#6c63ff,#38bdf8)"></div></div>
+        </div>
+        <div style="text-align:center;flex-shrink:0">
+          <div class="rm-compat" style="color:#10b981">${rm.compat}%</div>
+          <div style="font-size:10px;color:var(--text3)">match</div>
+          <div style="margin-top:8px;padding:4px 10px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.3);border-radius:8px;font-size:11px;color:var(--accent2);cursor:pointer">Connect 👋</div>
+        </div>
+      </div>
+    `).join('');
+
+    setTimeout(() => {
+      (r.scores || []).forEach(s => {
+        const el = document.getElementById('sf_' + s.label.replace(/\s/g,''));
+        if (el) el.style.width = s.val + '%';
+      });
+    }, 100);
+
+  } catch(e) {
+    document.getElementById('personalityDesc').textContent = 'Could not connect to AI. Please try again.';
+    document.getElementById('personalityEmoji').textContent = '⚠️';
+    document.getElementById('personalityName').textContent = 'Analysis Failed';
+    document.getElementById('roommateGrid').textContent = 'Could not load roommate matches.';
+  }
+}
+
+// ── SUBSCRIPTION ──────────────────────────────────────────────
+function subscribePlan(name, price) {
+  document.getElementById('selectedPlanLabel').textContent = name + ' — ' + price;
+  document.getElementById('checkoutSection').style.display = 'block';
+  document.getElementById('checkoutSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function completeSubscription() {
+  const pg = document.getElementById('subPGName').value.trim();
+  const owner = document.getElementById('subOwnerName').value.trim();
+  const phone = document.getElementById('subPhone').value.trim();
+  const email = document.getElementById('subEmail').value.trim();
+  if (!pg || !owner || !phone) { showToast('Please fill all required fields!','⚠️',2500); return; }
+  document.getElementById('checkoutSection').style.display = 'none';
+  showToast(`🎉 Welcome ${owner}! ${pg} subscription activated. Check your WhatsApp for onboarding details.`, '⭐', 5000);
+}
+
+// COMPLAINTlet selCat = null;
+function selectCat(el, cat) {
+  document.querySelectorAll('.urgency-tag').forEach(e => e.className = 'urgency-tag');
+  el.classList.add('sel-high');
+  selCat = cat;
+}
+
+function analyzeComplaint() {
+  const text = document.getElementById('complaintText').value.trim();
+  if (!text) { alert('Please describe your problem!'); return; }
+
+  const lc = text.toLowerCase();
+  let urgency = 'LOW', emotion = 'NEUTRAL', emoji = '📝';
+  
+  if (lc.includes('urgent') || lc.includes('emergency') || lc.includes('immediately') || lc.includes('dangerous') || lc.includes('flood') || lc.includes('fire')) {
+    urgency = 'HIGH'; emotion = 'CRITICAL'; emoji = '🚨';
+  } else if (lc.includes('frustrated') || lc.includes('angry') || lc.includes('nobody') || lc.includes('nobody') || lc.includes('not fixed') || lc.includes('leakage') || lc.includes('broken')) {
+    urgency = 'HIGH'; emotion = 'FRUSTRATED'; emoji = '😤';
+  } else if (lc.includes('unhappy') || lc.includes('issue') || lc.includes('problem') || lc.includes('not working')) {
+    urgency = 'MEDIUM'; emotion = 'CONCERNED'; emoji = '⚠️';
+  } else {
+    urgency = 'LOW'; emotion = 'CALM'; emoji = '📋';
+  }
+
+  document.getElementById('complaintEmoji').textContent = emoji;
+  document.getElementById('complaintTitle').textContent = urgency === 'HIGH' ? 'Critical Issue Detected' : urgency === 'MEDIUM' ? 'Issue Logged' : 'Complaint Recorded';
+  document.getElementById('complaintSub').textContent = urgency === 'HIGH' ? 'Auto-escalation triggered immediately' : 'Will be addressed within 48 hours';
+  
+  const badge = document.getElementById('urgencyBadge');
+  badge.className = 'urgency-badge ' + (urgency === 'HIGH' ? 'urg-high' : urgency === 'MEDIUM' ? 'urg-med' : 'urg-low');
+  badge.textContent = urgency + ' PRIORITY';
+  
+  document.getElementById('urgencyVal').textContent = urgency;
+  document.getElementById('urgencyVal').style.color = urgency === 'HIGH' ? '#ef4444' : urgency === 'MEDIUM' ? '#f59e0b' : '#10b981';
+  document.getElementById('emotionVal').textContent = emotion;
+  document.getElementById('ticketId').textContent = '#SG' + Math.floor(Math.random() * 9000 + 1000);
+
+  const eta = urgency === 'HIGH' ? '4 hrs' : urgency === 'MEDIUM' ? '24 hrs' : '48 hrs';
+  const initProg = urgency === 'HIGH' ? 20 : urgency === 'MEDIUM' ? 10 : 5;
+  document.getElementById('complaintETA').textContent = eta;
+  document.getElementById('progressPct').textContent = initProg + '%';
+  const pb = document.getElementById('complaintProgressBar');
+  pb.style.width = '0%';
+  pb.style.background = urgency === 'HIGH' ? '#ef4444' : urgency === 'MEDIUM' ? '#f59e0b' : '#10b981';
+  setTimeout(() => { pb.style.width = initProg + '%'; }, 100);
+
+  const steps = urgency === 'HIGH' ? [
+    { dot: 'esc-dot-now', icon: '✅', title: 'Complaint Submitted', sub: 'Just now · Ticket created' },
+    { dot: 'esc-dot-now', icon: '🔔', title: 'Staff Notified Immediately', sub: 'Due to HIGH priority — 0 hr delay' },
+    { dot: 'esc-dot-wait', icon: '⬆️', title: 'Admin Escalated', sub: 'If unresolved in 24 hrs' },
+    { dot: 'esc-dot-wait', icon: '👑', title: 'Owner Alert', sub: 'If unresolved in 48 hrs' }
+  ] : urgency === 'MEDIUM' ? [
+    { dot: 'esc-dot-now', icon: '✅', title: 'Complaint Submitted', sub: 'Just now · Ticket created' },
+    { dot: 'esc-dot-wait', icon: '🔔', title: 'Staff Notification', sub: 'Scheduled in 24 hrs if no action' },
+    { dot: 'esc-dot-wait', icon: '⬆️', title: 'Admin Escalation', sub: 'If unresolved in 48 hrs' }
+  ] : [
+    { dot: 'esc-dot-now', icon: '✅', title: 'Complaint Submitted', sub: 'Just now · Ticket created' },
+    { dot: 'esc-dot-wait', icon: '🔔', title: 'Staff Assigned', sub: 'Within 48 hrs' },
+    { dot: 'esc-dot-wait', icon: '⬆️', title: 'Resolution Follow-up', sub: 'Within 72 hrs' }
+  ];
+
+  document.getElementById('escalationTimeline').innerHTML = steps.map(s => `
+    <div class="esc-step">
+      <div class="esc-dot ${s.dot}">${s.icon}</div>
+      <div class="esc-info"><h4>${s.title}</h4><p>${s.sub}</p></div>
+    </div>
+  `).join('');
+
+  document.getElementById('complaintResult').classList.add('show');
+  addToHistory(text, urgency, emoji);
+  document.getElementById('complaintText').value = '';
+}
+
+// (history and payment rendering handled in updated section above)
+
+// CHATBOT
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  addMsg(msg, 'user');
+  showTyping();
+  
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: API_HEADERS,
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 1000,
+        system: `You are Genie, the AI assistant for StayGenie AI — a smart PG (Paying Guest accommodation) management platform in India. You help students find PGs, handle complaints, understand payments, and give roommate advice. Be friendly, concise, and helpful. Use emojis naturally. Give practical advice about PG life in Indian cities like Bengaluru, Pune, Hyderabad. PG prices range ₹5,000-₹15,000/month. Keep answers under 120 words.`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+
+    let data;
+    try { data = await res.json(); } catch(jsonErr) {
+      throw new Error('Invalid response from server');
+    }
+
+    removeTyping();
+
+    if (!res.ok) {
+      const errMsg = data?.error?.message || `API error ${res.status}`;
+      addMsg(`⚠️ ${errMsg}`, 'ai');
+      return;
+    }
+
+    const reply = data.content?.[0]?.text || "I couldn't get a response right now. Please try again!";
+    addMsg(reply, 'ai');
+
+  } catch(e) {
+    removeTyping();
+    addMsg(`⚠️ Error: ${e.message || 'Unknown error'}. Please try again.`, 'ai');
+  }
+}
+
+function quickAsk(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function addMsg(text, role) {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg msg-' + role;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping() {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg msg-ai';
+  div.id = 'typingIndicator';
+  div.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+// DASHBOARD
+const dashComplaints = [
+  { text: 'Water leakage – Room 302', priority: 'high', time: '2h ago', status: 'open' },
+  { text: 'WiFi slow – Floor 2', priority: 'med', time: '5h ago', status: 'open' },
+  { text: 'AC not working – Room 108', priority: 'high', time: '1d ago', status: 'open' },
+  { text: 'Light bulb fused – Room 215', priority: 'low', time: '2d ago', status: 'resolved' },
+  { text: 'Hot water issue – Block A', priority: 'med', time: '3d ago', status: 'resolved' },
+];
+document.getElementById('dashComplaints').innerHTML = dashComplaints.map(c => `
+  <div class="cl-item">
+    <div class="cl-priority cl-${c.priority}"></div>
+    <div class="cl-text" style="font-size:13px">${c.text}</div>
+    <div class="cl-time">${c.time}</div>
+    <div class="cl-status ${c.status === 'resolved' ? 'cl-resolved' : 'cl-open'}">${c.status === 'resolved' ? '✅' : '🟡'}</div>
+  </div>
+`).join('');
+
+// OCCUPANCY
+const grid = document.getElementById('occupancyGrid');
+for (let i = 1; i <= 48; i++) {
+  const r = Math.random();
+  const type = r < 0.85 ? 'occ' : r < 0.93 ? 'free' : 'maintain';
+  const div = document.createElement('div');
+  div.className = `room-cell room-${type}`;
+  div.textContent = i;
+  grid.appendChild(div);
+}
+
+// REVENUE BARS
+const revData = [
+  { label: 'Rent', val: 78, color: '#6c63ff' },
+  { label: 'Food', val: 52, color: '#38bdf8' },
+  { label: 'Extras', val: 30, color: '#10b981' }
+];
+document.getElementById('revBars').innerHTML = revData.map(r => `
+  <div style="margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px"><span>${r.label}</span><span>${r.val}%</span></div>
+    <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
+      <div style="height:100%;width:0;background:${r.color};border-radius:3px;transition:width 1s ease;width:${r.val}%"></div>
+    </div>
+  </div>
+`).join('');
+
+// payment table initialized above via renderStudentLedger
+const transactions = studentData.filter(s => s.rentStatus === 'paid').slice(0,5);
+document.getElementById('payTable').innerHTML = `
+  <thead><tr><th>Student</th><th>Room</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>${transactions.map(t => `
+    <tr><td>${t.name}</td><td>${t.room}</td><td style="font-weight:600">₹${t.rent.toLocaleString()}</td><td style="color:var(--text3)">${t.lastRentDate}</td><td><span class="pay-status paid">paid</span></td></tr>
+  `).join('')}</tbody>
+`;
+
+const dues = studentData.filter(s => s.rentStatus === 'overdue');
+document.getElementById('duesTable').innerHTML = `
+  <thead><tr><th>Student</th><th>Room</th><th>Rent</th><th>Last Paid</th><th>Action</th></tr></thead>
+  <tbody>${dues.map(d => `
+    <tr><td>${d.name}</td><td>${d.room}</td><td style="color:#ef4444;font-weight:600">₹${d.rent.toLocaleString()}</td><td style="color:#f59e0b">${d.lastRentDate}</td><td><button class="btn-pay" onclick="recordPaymentForStudent('${d.name}','${d.room}')" style="padding:6px 12px;font-size:11px">Update</button></td></tr>
+  `).join('')}</tbody>
+`;
+</script>
+</body>
+</html>
